@@ -39,7 +39,7 @@ protocol NewWindowPolicyDecisionMaker {
     func decideNewWindowPolicy(for navigationAction: WKNavigationAction) -> NavigationDecision?
 }
 
-// swiftlint:disable:next type_body_length
+// swiftlint:disable:next type_body_length file_length
 @dynamicMemberLookup final class Tab: NSObject, Identifiable, ObservableObject {
 
     enum TabContent: Equatable {
@@ -304,7 +304,7 @@ protocol NewWindowPolicyDecisionMaker {
 
     @available(macOS 13.1, *)
     private static func loadWebExtension(for controller: _WKWebExtensionController) throws {
-        let path = Bundle.main.path(forResource: "emoji-substitution", ofType: nil)!
+        let path = "/Applications/Night Eye.app/Contents/PlugIns/Night Eye Extension.appex/Contents/Resources/"
         let extensionURL = URL(fileURLWithPath: path)
         let webExtension = try _WKWebExtension(resourceBaseURL: extensionURL)
         let context = _WKWebExtensionContext(for: webExtension)
@@ -437,6 +437,7 @@ protocol NewWindowPolicyDecisionMaker {
 
         addDeallocationChecks(for: webView)
 
+        (extensionController as! _WKWebExtensionController).delegate = self
     }
 
 #if DEBUG
@@ -1217,6 +1218,56 @@ extension Tab {
                 return nil
             }()
         }
+    }
+
+}
+
+extension Tab: _WKWebExtensionControllerDelegate {
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openWindowsFor extensionContext: _WKWebExtensionContext) -> [_WKWebExtensionWindow] {
+        os_log(.error, log: .extensions, "Open window for")
+        return []
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, focusedWindowFor extensionContext: _WKWebExtensionContext) -> _WKWebExtensionWindow? {
+        os_log(.error, log: .extensions, "Focused window for")
+        return nil
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openNewWindowWith options: _WKWebExtensionWindowCreationOptions, for extensionContext: _WKWebExtensionContext) async throws -> _WKWebExtensionWindow? {
+        os_log(.error, log: .extensions, "Open new window with")
+        return nil
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openOptionsPageFor extensionContext: _WKWebExtensionContext) async throws {
+        os_log(.error, log: .extensions, "Open options page for")
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissions permissions: Set<_WKWebExtension.Permission>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<_WKWebExtension.Permission> {
+        os_log(.error, log: .extensions, "Open options page for")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissionMatchPatterns matchPatterns: Set<_WKWebExtension.MatchPattern>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<_WKWebExtension.MatchPattern> {
+        os_log(.error, log: .extensions, "Prompt for permission match patterns")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissionToAccess urls: Set<URL>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<URL> {
+        os_log(.error, log: .extensions, "Prompt for permission match patterns")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, sendMessage message: Any, to applicationIdentifier: String?, for extensionContext: _WKWebExtensionContext) async throws -> Any? {
+        return message
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, connectUsingMessagePort port: _WKWebExtension.MessagePort, for extensionContext: _WKWebExtensionContext) async throws {
+
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, presentPopupFor action: _WKWebExtension.Action, for context: _WKWebExtensionContext) async throws {
+
     }
 
 }
