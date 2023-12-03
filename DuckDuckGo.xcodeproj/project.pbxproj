@@ -57,7 +57,6 @@
 		1D77921A28FDC79800BE0210 /* FaviconStoringMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D77921928FDC79800BE0210 /* FaviconStoringMock.swift */; };
 		1D8057C82A83CAEE00F4FED6 /* SupportedOsChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D8057C72A83CAEE00F4FED6 /* SupportedOsChecker.swift */; };
 		1D8057C92A83CB3C00F4FED6 /* SupportedOsChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D8057C72A83CAEE00F4FED6 /* SupportedOsChecker.swift */; };
-		1D8A130B2B07CEC300F50A96 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D8A130A2B07CEC300F50A96 /* WebKit.framework */; };
 		1D8B7D6A2A38BF050045C6F6 /* FireproofDomainsStoreMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6BBF1712744CE36004F850E /* FireproofDomainsStoreMock.swift */; };
 		1D8B7D6B2A38BF060045C6F6 /* FireproofDomainsStoreMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6BBF1712744CE36004F850E /* FireproofDomainsStoreMock.swift */; };
 		1DA6D0FD2A1FF9A100540406 /* HTTPCookie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA6D0FC2A1FF9A100540406 /* HTTPCookie.swift */; };
@@ -73,6 +72,17 @@
 		1DDF076328F815AD00EDFBE3 /* BWCommunicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDF075D28F815AD00EDFBE3 /* BWCommunicator.swift */; };
 		1DDF076428F815AD00EDFBE3 /* BWManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDF075E28F815AD00EDFBE3 /* BWManager.swift */; };
 		1DE03425298BC7F000CAB3D7 /* InternalUserDeciderStoreMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D12F2E1298BC660009A65FD /* InternalUserDeciderStoreMock.swift */; };
+		1DF14D972B187EB70077BC21 /* WebExtensionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */; };
+		1DF14D982B187EC40077BC21 /* WebExtensionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */; };
+		1DF14D992B187ED20077BC21 /* WebExtensionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */; };
+		1DF14D9A2B187ED30077BC21 /* WebExtensionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */; };
+		1DF14D9C2B189A100077BC21 /* WKWebExtensionWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D9B2B189A100077BC21 /* WKWebExtensionWindow.swift */; };
+		1DF14D9E2B189BD60077BC21 /* WKWebExtensionTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D9D2B189BD60077BC21 /* WKWebExtensionTab.swift */; };
+		1DF14DA02B1A138F0077BC21 /* cookie-bg-picker in Resources */ = {isa = PBXBuildFile; fileRef = 1DF14D9F2B1A138E0077BC21 /* cookie-bg-picker */; };
+		1DF14DA22B1CE4CF0077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
+		1DF14DA32B1CE4D00077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
+		1DF14DA42B1CE4D10077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
+		1DF14DA52B1CE4D10077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
 		1DFAB51D2A8982A600A0F7F6 /* SetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */; };
 		1DFAB51E2A8982A600A0F7F6 /* SetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */; };
 		1DFAB5222A8983DE00A0F7F6 /* SetExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51F2A89830D00A0F7F6 /* SetExtensionTests.swift */; };
@@ -3884,7 +3894,6 @@
 		1D77921928FDC79800BE0210 /* FaviconStoringMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaviconStoringMock.swift; sourceTree = "<group>"; };
 		1D77921C28FFF27C00BE0210 /* RunningApplicationCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningApplicationCheck.swift; sourceTree = "<group>"; };
 		1D8057C72A83CAEE00F4FED6 /* SupportedOsChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedOsChecker.swift; sourceTree = "<group>"; };
-		1D8A130A2B07CEC300F50A96 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebKit.framework; sourceTree = "<group>"; };
 		1DA6D0FC2A1FF9A100540406 /* HTTPCookie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPCookie.swift; sourceTree = "<group>"; };
 		1DA6D0FF2A1FF9DC00540406 /* HTTPCookieTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPCookieTests.swift; sourceTree = "<group>"; };
 		1DB9617929F1D06D00CF5568 /* InternalUserDeciderMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternalUserDeciderMock.swift; sourceTree = "<group>"; };
@@ -3896,6 +3905,11 @@
 		1DDF075F28F815AD00EDFBE3 /* BWStatus.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWStatus.swift; sourceTree = "<group>"; };
 		1DDF076028F815AD00EDFBE3 /* BWError.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWError.swift; sourceTree = "<group>"; };
 		1DDF076128F815AD00EDFBE3 /* BWResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWResponse.swift; sourceTree = "<group>"; };
+		1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebExtensionManager.swift; sourceTree = "<group>"; };
+		1DF14D9B2B189A100077BC21 /* WKWebExtensionWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WKWebExtensionWindow.swift; sourceTree = "<group>"; };
+		1DF14D9D2B189BD60077BC21 /* WKWebExtensionTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WKWebExtensionTab.swift; sourceTree = "<group>"; };
+		1DF14D9F2B1A138E0077BC21 /* cookie-bg-picker */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "cookie-bg-picker"; sourceTree = "<group>"; };
+		1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebKit.framework; sourceTree = "<group>"; };
 		1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetExtension.swift; sourceTree = "<group>"; };
 		1DFAB51F2A89830D00A0F7F6 /* SetExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetExtensionTests.swift; sourceTree = "<group>"; };
 		1E0C72052ABC63BD00802009 /* SubscriptionPagesUserScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionPagesUserScript.swift; sourceTree = "<group>"; };
@@ -4982,6 +4996,7 @@
 				3192A2082A4C4CFF0084EA89 /* Bookmarks in Frameworks */,
 				3192A2092A4C4CFF0084EA89 /* ContentBlocking in Frameworks */,
 				3192A20A2A4C4CFF0084EA89 /* SwiftUIExtensions in Frameworks */,
+				1DF14DA42B1CE4D10077BC21 /* WebKit.framework in Frameworks */,
 				7B31FD8E2AD125760086AA24 /* NetworkProtectionIPC in Frameworks */,
 				3192A20B2A4C4CFF0084EA89 /* UserScript in Frameworks */,
 				3192A20C2A4C4CFF0084EA89 /* TrackerRadarKit in Frameworks */,
@@ -5025,6 +5040,7 @@
 				3706FCAE293F65D500E42796 /* Lottie in Frameworks */,
 				37BA812F29B3CD6E0053F1A3 /* SyncUI in Frameworks */,
 				3706FCAF293F65D500E42796 /* PrivacyDashboard in Frameworks */,
+				1DF14DA32B1CE4D00077BC21 /* WebKit.framework in Frameworks */,
 				3706FCB0293F65D500E42796 /* Common in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5120,6 +5136,7 @@
 				4B957BD72AC7AE700062CA31 /* NetworkProtection in Frameworks */,
 				4B957BD82AC7AE700062CA31 /* BrowserServicesKit in Frameworks */,
 				4B957BD92AC7AE700062CA31 /* Account in Frameworks */,
+				1DF14DA52B1CE4D10077BC21 /* WebKit.framework in Frameworks */,
 				4B957BDA2AC7AE700062CA31 /* Bookmarks in Frameworks */,
 				4B957BDB2AC7AE700062CA31 /* ContentBlocking in Frameworks */,
 				4B957BDC2AC7AE700062CA31 /* SwiftUIExtensions in Frameworks */,
@@ -5206,7 +5223,7 @@
 				37BA812D29B3CD690053F1A3 /* SyncUI in Frameworks */,
 				4B4D60B12A0C83B900BCD287 /* NetworkProtectionUI in Frameworks */,
 				1E25269C28F8741A00E44DFA /* Common in Frameworks */,
-				1D8A130B2B07CEC300F50A96 /* WebKit.framework in Frameworks */,
+				1DF14DA22B1CE4CF0077BC21 /* WebKit.framework in Frameworks */,
 				98A50964294B691800D10880 /* Persistence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5673,9 +5690,13 @@
 		37F44A75298D42610025E7FE /* WebExtensions */ = {
 			isa = PBXGroup;
 			children = (
+				1DF14D9F2B1A138E0077BC21 /* cookie-bg-picker */,
 				37CA73EF298D94220080C0FC /* emoji-substitution */,
 				37F44A95298D57A80025E7FE /* WebExtensions.h */,
 				37CA73EE298D8AFA0080C0FC /* WKWebViewConfiguration+Private.h */,
+				1DF14D962B187EB70077BC21 /* WebExtensionManager.swift */,
+				1DF14D9B2B189A100077BC21 /* WKWebExtensionWindow.swift */,
+				1DF14D9D2B189BD60077BC21 /* WKWebExtensionTab.swift */,
 			);
 			path = WebExtensions;
 			sourceTree = "<group>";
@@ -6838,9 +6859,9 @@
 		85AE2FF024A33A2D002D507F /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				1D8A130A2B07CEC300F50A96 /* WebKit.framework */,
 				B6F7128029F681EB00594A45 /* QuickLookUI.framework */,
 				4B4D603E2A0B290200BCD287 /* NetworkExtension.framework */,
+				1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -9650,6 +9671,7 @@
 				EAA29AE9278D2E43007070CF /* ProximaNova-Bold-webfont.woff2 in Resources */,
 				AA3439702754D4E900B241FA /* dark-shield-dot.json in Resources */,
 				AA34397A2754D55100B241FA /* trackers-2.json in Resources */,
+				1DF14DA02B1A138F0077BC21 /* cookie-bg-picker in Resources */,
 				EAA29AEA278D2E43007070CF /* ProximaNova-Reg-webfont.woff2 in Resources */,
 				EAFAD6CA2728BD1200F9DF00 /* clickToLoad.js in Resources */,
 			);
@@ -10161,6 +10183,7 @@
 				31929FE72A4C4CFF0084EA89 /* CrashReportReader.swift in Sources */,
 				31929FE82A4C4CFF0084EA89 /* DataTaskProviding.swift in Sources */,
 				31929FE92A4C4CFF0084EA89 /* FeatureFlag.swift in Sources */,
+				1DF14D992B187ED20077BC21 /* WebExtensionManager.swift in Sources */,
 				31929FEA2A4C4CFF0084EA89 /* FeedbackViewController.swift in Sources */,
 				31929FEB2A4C4CFF0084EA89 /* FaviconSelector.swift in Sources */,
 				31929FEC2A4C4CFF0084EA89 /* AddEditFavoriteViewController.swift in Sources */,
@@ -11030,6 +11053,7 @@
 				3706FB69293F65D500E42796 /* NavigationBarBadgeAnimationView.swift in Sources */,
 				1D1A334A2A6FEB170080ACED /* BurnerMode.swift in Sources */,
 				B603971B29BA084C00902A34 /* JSAlertController.swift in Sources */,
+				1DF14D982B187EC40077BC21 /* WebExtensionManager.swift in Sources */,
 				3706FB6A293F65D500E42796 /* AddressBarButton.swift in Sources */,
 				3706FB6B293F65D500E42796 /* HistoryEntry.swift in Sources */,
 				3706FB6C293F65D500E42796 /* FaviconStore.swift in Sources */,
@@ -12397,6 +12421,7 @@
 				4B957B622AC7AE700062CA31 /* RoundedSelectionRowView.swift in Sources */,
 				4B957B632AC7AE700062CA31 /* LocalStatisticsStore.swift in Sources */,
 				4B957B642AC7AE700062CA31 /* BackForwardListItem.swift in Sources */,
+				1DF14D9A2B187ED30077BC21 /* WebExtensionManager.swift in Sources */,
 				4B957B652AC7AE700062CA31 /* BrowserImportMoreInfoViewController.swift in Sources */,
 				4B957B662AC7AE700062CA31 /* CookieConsentUserPermissionView.swift in Sources */,
 				4B957B672AC7AE700062CA31 /* AtbAndVariantCleanup.swift in Sources */,
@@ -12765,6 +12790,7 @@
 				B634DBE7293C98C500C3C99E /* FutureExtension.swift in Sources */,
 				B634DBE3293C900000C3C99E /* UserDialogRequest.swift in Sources */,
 				B6B1E88426D5EB570062C350 /* DownloadsCellView.swift in Sources */,
+				1DF14D9C2B189A100077BC21 /* WKWebExtensionWindow.swift in Sources */,
 				4B723E0C26B0005D00E14D75 /* FileImportSummaryViewController.swift in Sources */,
 				B6AAAC2D260330580029438D /* PublishedAfter.swift in Sources */,
 				3701C9CE29BD040C00305B15 /* FirefoxBerkeleyDatabaseReader.swift in Sources */,
@@ -12861,6 +12887,7 @@
 				4B9292D32667123700AD2C21 /* AddBookmarkModalViewController.swift in Sources */,
 				9D9AE86B2AA76CF90026E7DC /* LoginItemsManager.swift in Sources */,
 				857E5AF52A79045800FC0FB4 /* PixelExperiment.swift in Sources */,
+				1DF14D972B187EB70077BC21 /* WebExtensionManager.swift in Sources */,
 				B6C416A7294A4AE500C4F2E7 /* DuckPlayerTabExtension.swift in Sources */,
 				AA5C1DD5285C780C0089850C /* RecentlyClosedCoordinator.swift in Sources */,
 				AA88D14B252A557100980B4E /* URLRequestExtension.swift in Sources */,
@@ -13212,6 +13239,7 @@
 				4BE0DF06267819A1006337B7 /* NSStoryboardExtension.swift in Sources */,
 				37AFCE8127DA2CA600471A10 /* PreferencesViewController.swift in Sources */,
 				4B02198A25E05FAC00ED7DEA /* FireproofDomains.swift in Sources */,
+				1DF14D9E2B189BD60077BC21 /* WKWebExtensionTab.swift in Sources */,
 				4B677442255DBEEA00025BD8 /* Database.swift in Sources */,
 				4BE5336E286915A10019DBFD /* HorizontallyCenteredLayout.swift in Sources */,
 				4B92928B26670D1700AD2C21 /* BookmarksOutlineView.swift in Sources */,
@@ -13595,6 +13623,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3192A2712A4CBD3A0084EA89 /* DuckDuckGoDBP.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Debug;
 		};
@@ -13602,6 +13634,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3192A2712A4CBD3A0084EA89 /* DuckDuckGoDBP.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = CI;
 		};
@@ -13609,6 +13645,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3192A2712A4CBD3A0084EA89 /* DuckDuckGoDBP.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Release;
 		};
@@ -13616,6 +13656,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3192A2712A4CBD3A0084EA89 /* DuckDuckGoDBP.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Review;
 		};
@@ -13623,6 +13667,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 37DD516C296EAEDC00837F27 /* DuckDuckGoAppStore.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Debug;
 		};
@@ -13630,6 +13678,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 37DD516C296EAEDC00837F27 /* DuckDuckGoAppStore.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = CI;
 		};
@@ -13637,6 +13689,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 37DD516C296EAEDC00837F27 /* DuckDuckGoAppStore.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Release;
 		};
@@ -13644,6 +13700,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 37DD516C296EAEDC00837F27 /* DuckDuckGoAppStore.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Review;
 		};
@@ -13893,6 +13953,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4B957C432AC7AF190062CA31 /* DuckDuckGoPrivacyPro.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Debug;
 		};
@@ -13900,6 +13964,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4B957C432AC7AF190062CA31 /* DuckDuckGoPrivacyPro.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = CI;
 		};
@@ -13907,6 +13975,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4B957C432AC7AF190062CA31 /* DuckDuckGoPrivacyPro.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Release;
 		};
@@ -13914,6 +13986,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4B957C432AC7AF190062CA31 /* DuckDuckGoPrivacyPro.xcconfig */;
 			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 			};
 			name = Review;
 		};
