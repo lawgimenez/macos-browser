@@ -2,6 +2,7 @@
 #import <WebKit/_WKWebExtensionContext.h>
 #import <WebKit/_WKWebExtensionContextPrivate.h>
 #import <WebKit/_WKWebExtensionController.h>
+#import <WebKit/_WKWebExtensionControllerPrivate.h>
 #import <WebKit/_WKWebExtensionControllerConfiguration.h>
 #import <WebKit/_WKWebExtensionControllerConfigurationPrivate.h>
 #import <WebKit/_WKWebExtensionControllerDelegate.h>

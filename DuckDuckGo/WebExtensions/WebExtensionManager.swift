@@ -17,6 +17,7 @@
 //
 
 import Foundation
+import Common
 import WebKit
 
 protocol WebExtensionManaging {
@@ -40,7 +41,7 @@ protocol WebExtensionManaging {
 
 // Manages web extensions and web extension context
 @available(macOS 13.1, *)
-final class WebExtensionManager: WebExtensionManaging {
+final class WebExtensionManager: NSObject, WebExtensionManaging {
 
     static let shared = WebExtensionManager()
 
@@ -61,10 +62,13 @@ final class WebExtensionManager: WebExtensionManaging {
     // swiftlint:disable force_try
 
     lazy var extensions: [_WKWebExtension] = {
-        let emoji = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "emoji-substitution", ofType: nil)!)!
-        let nightEye = WebExtensionManager.loadWebExtension(path: "/Applications/Night Eye.app/Contents/PlugIns/Night Eye Extension.appex/Contents/Resources/")!
-//        let picker = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "cookie-bg-picker", ofType: nil)!)!
-        return [emoji, nightEye]
+        let emoji = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "emoji-substitution", ofType: nil)!)
+        let nightEye = WebExtensionManager.loadWebExtension(path: "/Applications/Night Eye.app/Contents/PlugIns/Night Eye Extension.appex/Contents/Resources/")
+        let picker = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "cookie-bg-picker", ofType: nil)!)
+        let bitwarden = WebExtensionManager.loadWebExtension(path: "/Applications/Bitwarden.app/Contents/PlugIns/safari.appex/Contents/Resources/")
+        let lastpass = WebExtensionManager.loadWebExtension(path: "/Applications/LastPass.app/Contents/PlugIns/safariext.appex/Contents/Resources/")
+        let languageTool = WebExtensionManager.loadWebExtension(path: "/Applications/LanguageTool.app/Contents/PlugIns/LanguageTool.appex/Contents/Resources/")
+        return [emoji!, bitwarden!]
     }()
 
     // Context manages the extension's permissions and allows it to inject content, run background logic, show popovers, and display other web-based UI to the user.
@@ -85,7 +89,7 @@ final class WebExtensionManager: WebExtensionManaging {
             }
         }
 
-        //TODO setup delegate
+        controller.delegate = self
         return controller
     }()
 
@@ -139,6 +143,57 @@ final class WebExtensionManager: WebExtensionManaging {
 
     func didChangeTabProperties(_ properties: _WKWebExtensionTabChangedProperties, for tab: _WKWebExtensionTab) {
         contexts.forEach { $0.didChangeTabProperties(properties, for: tab) }
+    }
+
+}
+
+@available(macOS 13.1, *)
+extension WebExtensionManager: _WKWebExtensionControllerDelegate {
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openWindowsFor extensionContext: _WKWebExtensionContext) -> [_WKWebExtensionWindow] {
+        os_log(.error, log: .extensions, "Open window for")
+        return []
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, focusedWindowFor extensionContext: _WKWebExtensionContext) -> _WKWebExtensionWindow? {
+        os_log(.error, log: .extensions, "Focused window for")
+        return nil
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openNewWindowWith options: _WKWebExtensionWindowCreationOptions, for extensionContext: _WKWebExtensionContext) async throws -> _WKWebExtensionWindow? {
+        os_log(.error, log: .extensions, "Open new window with")
+        return nil
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, openOptionsPageFor extensionContext: _WKWebExtensionContext) async throws {
+        os_log(.error, log: .extensions, "Open options page for")
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissions permissions: Set<_WKWebExtension.Permission>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<_WKWebExtension.Permission> {
+        os_log(.error, log: .extensions, "Open options page for")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissionMatchPatterns matchPatterns: Set<_WKWebExtension.MatchPattern>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<_WKWebExtension.MatchPattern> {
+        os_log(.error, log: .extensions, "Prompt for permission match patterns")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, promptForPermissionToAccess urls: Set<URL>, in tab: _WKWebExtensionTab?, for extensionContext: _WKWebExtensionContext) async -> Set<URL> {
+        os_log(.error, log: .extensions, "Prompt for permission match patterns")
+        return Set()
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, sendMessage message: Any, to applicationIdentifier: String?, for extensionContext: _WKWebExtensionContext) async throws -> Any? {
+        return message
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, connectUsingMessagePort port: _WKWebExtension.MessagePort, for extensionContext: _WKWebExtensionContext) async throws {
+
+    }
+
+    func webExtensionController(_ controller: _WKWebExtensionController, presentPopupFor action: _WKWebExtension.Action, for context: _WKWebExtensionContext) async throws {
+
     }
 
 }
