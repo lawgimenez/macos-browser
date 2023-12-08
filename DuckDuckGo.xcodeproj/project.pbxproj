@@ -79,10 +79,6 @@
 		1DF14D9C2B189A100077BC21 /* WKWebExtensionWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D9B2B189A100077BC21 /* WKWebExtensionWindow.swift */; };
 		1DF14D9E2B189BD60077BC21 /* WKWebExtensionTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF14D9D2B189BD60077BC21 /* WKWebExtensionTab.swift */; };
 		1DF14DA02B1A138F0077BC21 /* cookie-bg-picker in Resources */ = {isa = PBXBuildFile; fileRef = 1DF14D9F2B1A138E0077BC21 /* cookie-bg-picker */; };
-		1DF14DA22B1CE4CF0077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
-		1DF14DA32B1CE4D00077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
-		1DF14DA42B1CE4D10077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
-		1DF14DA52B1CE4D10077BC21 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */; };
 		1DFAB51D2A8982A600A0F7F6 /* SetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */; };
 		1DFAB51E2A8982A600A0F7F6 /* SetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */; };
 		1DFAB5222A8983DE00A0F7F6 /* SetExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFAB51F2A89830D00A0F7F6 /* SetExtensionTests.swift */; };
@@ -3909,7 +3905,6 @@
 		1DF14D9B2B189A100077BC21 /* WKWebExtensionWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WKWebExtensionWindow.swift; sourceTree = "<group>"; };
 		1DF14D9D2B189BD60077BC21 /* WKWebExtensionTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WKWebExtensionTab.swift; sourceTree = "<group>"; };
 		1DF14D9F2B1A138E0077BC21 /* cookie-bg-picker */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "cookie-bg-picker"; sourceTree = "<group>"; };
-		1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebKit.framework; sourceTree = "<group>"; };
 		1DFAB51C2A8982A600A0F7F6 /* SetExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetExtension.swift; sourceTree = "<group>"; };
 		1DFAB51F2A89830D00A0F7F6 /* SetExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetExtensionTests.swift; sourceTree = "<group>"; };
 		1E0C72052ABC63BD00802009 /* SubscriptionPagesUserScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionPagesUserScript.swift; sourceTree = "<group>"; };
@@ -4996,7 +4991,6 @@
 				3192A2082A4C4CFF0084EA89 /* Bookmarks in Frameworks */,
 				3192A2092A4C4CFF0084EA89 /* ContentBlocking in Frameworks */,
 				3192A20A2A4C4CFF0084EA89 /* SwiftUIExtensions in Frameworks */,
-				1DF14DA42B1CE4D10077BC21 /* WebKit.framework in Frameworks */,
 				7B31FD8E2AD125760086AA24 /* NetworkProtectionIPC in Frameworks */,
 				3192A20B2A4C4CFF0084EA89 /* UserScript in Frameworks */,
 				3192A20C2A4C4CFF0084EA89 /* TrackerRadarKit in Frameworks */,
@@ -5040,7 +5034,6 @@
 				3706FCAE293F65D500E42796 /* Lottie in Frameworks */,
 				37BA812F29B3CD6E0053F1A3 /* SyncUI in Frameworks */,
 				3706FCAF293F65D500E42796 /* PrivacyDashboard in Frameworks */,
-				1DF14DA32B1CE4D00077BC21 /* WebKit.framework in Frameworks */,
 				3706FCB0293F65D500E42796 /* Common in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5136,7 +5129,6 @@
 				4B957BD72AC7AE700062CA31 /* NetworkProtection in Frameworks */,
 				4B957BD82AC7AE700062CA31 /* BrowserServicesKit in Frameworks */,
 				4B957BD92AC7AE700062CA31 /* Account in Frameworks */,
-				1DF14DA52B1CE4D10077BC21 /* WebKit.framework in Frameworks */,
 				4B957BDA2AC7AE700062CA31 /* Bookmarks in Frameworks */,
 				4B957BDB2AC7AE700062CA31 /* ContentBlocking in Frameworks */,
 				4B957BDC2AC7AE700062CA31 /* SwiftUIExtensions in Frameworks */,
@@ -5223,7 +5215,6 @@
 				37BA812D29B3CD690053F1A3 /* SyncUI in Frameworks */,
 				4B4D60B12A0C83B900BCD287 /* NetworkProtectionUI in Frameworks */,
 				1E25269C28F8741A00E44DFA /* Common in Frameworks */,
-				1DF14DA22B1CE4CF0077BC21 /* WebKit.framework in Frameworks */,
 				98A50964294B691800D10880 /* Persistence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -6861,7 +6852,6 @@
 			children = (
 				B6F7128029F681EB00594A45 /* QuickLookUI.framework */,
 				4B4D603E2A0B290200BCD287 /* NetworkExtension.framework */,
-				1DF14DA12B1CE4CF0077BC21 /* WebKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -13791,6 +13781,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/../../WebKit/WebKitBuild/Release",
 				);
 			};
 			name = CI;
@@ -14119,6 +14110,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/../../WebKit/WebKitBuild/Release",
 				);
 			};
 			name = Debug;
@@ -14130,6 +14122,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/../../WebKit/WebKitBuild/Release",
 				);
 			};
 			name = Release;
@@ -14162,6 +14155,7 @@
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
+					"$(PROJECT_DIR)/../../WebKit/WebKitBuild/Release",
 				);
 			};
 			name = Review;
