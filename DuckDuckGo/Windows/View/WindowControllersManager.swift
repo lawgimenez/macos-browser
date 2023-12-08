@@ -78,6 +78,10 @@ final class WindowControllersManager: WindowControllersManagerProtocol {
 
         mainWindowControllers.append(windowController)
         didRegisterWindowController.send(windowController)
+
+        if #available(macOS 13.1, *) {
+            WebExtensionManager.shared.didOpenWindow(windowController)
+        }
     }
 
     func unregister(_ windowController: MainWindowController) {
@@ -87,6 +91,10 @@ final class WindowControllersManager: WindowControllersManagerProtocol {
         }
         mainWindowControllers.remove(at: idx)
         didUnregisterWindowController.send(windowController)
+
+        if #available(macOS 13.1, *) {
+            WebExtensionManager.shared.didCloseWindow(windowController)
+        }
     }
 
     func updateIsInInitialState() {

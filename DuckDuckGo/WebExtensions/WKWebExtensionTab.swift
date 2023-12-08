@@ -21,12 +21,12 @@ import WebKit
 
 extension Tab: _WKWebExtensionTab {
 
-    func window(for context: _WKWebExtensionContext) -> _WKWebExtensionWindow? {
-        return nil
+    @MainActor func window(for context: _WKWebExtensionContext) -> _WKWebExtensionWindow? {
+        return webView.window?.windowController as? MainWindowController
     }
 
     func parentTab(for context: _WKWebExtensionContext) -> _WKWebExtensionTab? {
-        return nil
+        return parentTab
     }
 
     func setParent(_ parentTab: _WKWebExtensionTab?, for context: _WKWebExtensionContext) async throws {
@@ -34,15 +34,15 @@ extension Tab: _WKWebExtensionTab {
     }
 
     func mainWebView(for context: _WKWebExtensionContext) -> WKWebView? {
-        return nil
+        return webView
     }
 
     func webViews(for context: _WKWebExtensionContext) -> [WKWebView] {
-        return []
+        return [webView]
     }
 
     func tabTitle(for context: _WKWebExtensionContext) -> String? {
-        return nil
+        return title
     }
 
     func isPinned(for context: _WKWebExtensionContext) -> Bool {
@@ -86,11 +86,11 @@ extension Tab: _WKWebExtensionTab {
     }
 
     func size(for context: _WKWebExtensionContext) -> CGSize {
-        return CGSize.zero
+        return webView.frame.size
     }
 
     func zoomFactor(for context: _WKWebExtensionContext) -> Double {
-        return 0.0
+        return webView.pageZoom
     }
 
     func setZoomFactor(_ zoomFactor: Double, for context: _WKWebExtensionContext) async throws {
@@ -98,15 +98,15 @@ extension Tab: _WKWebExtensionTab {
     }
 
     func url(for context: _WKWebExtensionContext) -> URL? {
-        return nil
+        return content.url
     }
 
     func pendingURL(for context: _WKWebExtensionContext) -> URL? {
-        return nil
+        return content.url
     }
 
     func isLoadingComplete(for context: _WKWebExtensionContext) -> Bool {
-        return true
+        return !isLoading
     }
 
     func detectWebpageLocale(for context: _WKWebExtensionContext) async throws -> Locale? {

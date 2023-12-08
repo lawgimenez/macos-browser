@@ -22,11 +22,11 @@ import WebKit
 extension MainWindowController: _WKWebExtensionWindow {
  
     func tabs(for context: _WKWebExtensionContext) -> [_WKWebExtensionTab] {
-        return []
+        return mainViewController.tabCollectionViewModel.tabs
     }
 
     func activeTab(for context: _WKWebExtensionContext) -> _WKWebExtensionTab? {
-        nil
+        return mainViewController.tabCollectionViewModel.selectedTab
     }
 
     func windowType(for context: _WKWebExtensionContext) -> _WKWebExtensionWindowType {
@@ -46,11 +46,11 @@ extension MainWindowController: _WKWebExtensionWindow {
     }
 
     func screenFrame(for context: _WKWebExtensionContext) -> CGRect {
-        return CGRect.zero
+        return window?.screen?.frame ?? CGRect.zero
     }
 
     func frame(for context: _WKWebExtensionContext) -> CGRect {
-        return CGRect.zero
+        return window?.frame ?? CGRect.zero
     }
 
     func setFrame(_ frame: CGRect, for context: _WKWebExtensionContext) async throws {

@@ -100,49 +100,49 @@ final class WebExtensionManager: NSObject, WebExtensionManaging {
     // MARK: - Context
 
     func didOpenWindow(_ window: _WKWebExtensionWindow) {
-        contexts.forEach { $0.didOpen(window) }
+        extensionController.didOpen(window)
     }
 
     func didCloseWindow(_ window: _WKWebExtensionWindow) {
-        contexts.forEach { $0.didClose(window) }
+        extensionController.didClose(window)
     }
 
     func didFocusWindow(_ window: _WKWebExtensionWindow) {
-        contexts.forEach { $0.didFocus(window) }
+        extensionController.didFocus(window)
     }
 
     func didOpenTab(_ tab: _WKWebExtensionTab) {
-        contexts.forEach { $0.didOpen(tab) }
+        extensionController.didOpen(tab)
     }
 
     func didCloseTab(_ tab: _WKWebExtensionTab, windowIsClosing: Bool) {
-        contexts.forEach { $0.didClose(tab, windowIsClosing: windowIsClosing) }
+        extensionController.didClose(tab, windowIsClosing: windowIsClosing)
     }
 
     func didActivateTab(_ tab: _WKWebExtensionTab, previousActiveTab: _WKWebExtensionTab?) {
-        contexts.forEach { $0.didActivate(tab, previousActiveTab: previousActiveTab) }
+        extensionController.didActivate(tab, previousActiveTab: previousActiveTab)
     }
 
     // swiftlint:disable force_cast
     func didSelectTabs(_ tabs: [_WKWebExtensionTab]) {
-        contexts.forEach { $0.didSelect(NSSet(array: tabs) as! Set<AnyHashable>) }
+//        extensionController.didSelect(NSSet(array: tabs))
     }
 
     func didDeselectTabs(_ tabs: [_WKWebExtensionTab]) {
-        contexts.forEach { $0.didDeselect(NSSet(array: tabs) as! Set<AnyHashable>) }
+//        extensionController.didDeselect(NSSet(array: tabs))
     }
     // swiftlint:enable force_cast
 
     func didMoveTab(_ tab: _WKWebExtensionTab, from oldIndex: Int, in oldWindow: _WKWebExtensionWindow) {
-        // not necessary yet
+        extensionController.didMoveTab(tab, from: oldIndex, in: oldWindow)
     }
 
     func didReplaceTab(_ oldTab: _WKWebExtensionTab, with tab: _WKWebExtensionTab) {
-        // not necessary yet
+        extensionController.didReplaceTab(oldTab, with: tab)
     }
 
     func didChangeTabProperties(_ properties: _WKWebExtensionTabChangedProperties, for tab: _WKWebExtensionTab) {
-        contexts.forEach { $0.didChangeTabProperties(properties, for: tab) }
+        extensionController.didChangeTabProperties(properties, for: tab)
     }
 
 }
