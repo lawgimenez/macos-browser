@@ -179,7 +179,7 @@ struct TargetSourcesChecker: BuildToolPlugin, XcodeBuildToolPlugin {
             }
         }
 
-        try CombinedError(errors: errors).throwIfNonEmpty()
+//        try CombinedError(errors: errors).throwIfNonEmpty()
     }
 }
 

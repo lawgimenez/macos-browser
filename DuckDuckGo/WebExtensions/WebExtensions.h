@@ -1,4 +1,5 @@
 #import <WebKit/_WKWebExtension.h>
+#import <WebKit/_WKWebExtensionAction.h>
 #import <WebKit/_WKWebExtensionContext.h>
 #import <WebKit/_WKWebExtensionContextPrivate.h>
 #import <WebKit/_WKWebExtensionController.h>

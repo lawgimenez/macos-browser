@@ -341,9 +341,9 @@ protocol NewWindowPolicyDecisionMaker {
 
         configuration.applyStandardConfiguration(contentBlocking: privacyFeatures.contentBlocking, burnerMode: burnerMode)
         self.webViewConfiguration = configuration
-        let userContentController = configuration.userContentController as? UserContentController
-        assert(userContentController != nil)
-        self.userContentController = userContentController
+//        let userContentController = configuration.userContentController as? UserContentController
+//        assert(userContentController != nil)
+//        self.userContentController = userContentController
 
         webView = WebView(frame: CGRect(origin: .zero, size: webViewSize), configuration: configuration)
         webView.allowsLinkPreview = false

@@ -32,9 +32,6 @@ protocol WebExtensionManaging {
     func didDeselectTabs(_ tabs: [_WKWebExtensionTab])
     func didMoveTab(_ tab: _WKWebExtensionTab, from oldIndex: Int, in oldWindow: _WKWebExtensionWindow)
     func didReplaceTab(_ oldTab: _WKWebExtensionTab, with tab: _WKWebExtensionTab)
-    //        _WKWebExtensionTabChangedPropertiesLoading
-    //        _WKWebExtensionTabChangedPropertiesTitle
-    //        _WKWebExtensionTabChangedPropertiesURL
     func didChangeTabProperties(_ properties: _WKWebExtensionTabChangedProperties, for tab:_WKWebExtensionTab)
 
 }
@@ -57,18 +54,28 @@ final class WebExtensionManager: NSObject, WebExtensionManaging {
         context.uniqueIdentifier = UUID().uuidString
         let matchPattern = try! _WKWebExtension.MatchPattern(string: "*://*/*")
         context.setPermissionStatus(.grantedExplicitly, for: matchPattern, expirationDate: nil)
+        //For debugging purposes
+        context.isInspectable = true
         return context
     }
     // swiftlint:disable force_try
 
     lazy var extensions: [_WKWebExtension] = {
+        // Bundled extensions
         let emoji = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "emoji-substitution", ofType: nil)!)
-        let nightEye = WebExtensionManager.loadWebExtension(path: "/Applications/Night Eye.app/Contents/PlugIns/Night Eye Extension.appex/Contents/Resources/")
-        let picker = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "cookie-bg-picker", ofType: nil)!)
+        let openMyPageButton = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "open-my-page-button", ofType: nil)!)
+        let tabs = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "tabs-tabs-tabs", ofType: nil)!)
+        let urlBlocker = WebExtensionManager.loadWebExtension(path: Bundle.main.path(forResource: "url-blocker", ofType: nil)!)
+
+        // Popular extensions
         let bitwarden = WebExtensionManager.loadWebExtension(path: "/Applications/Bitwarden.app/Contents/PlugIns/safari.appex/Contents/Resources/")
         let lastpass = WebExtensionManager.loadWebExtension(path: "/Applications/LastPass.app/Contents/PlugIns/safariext.appex/Contents/Resources/")
-        let languageTool = WebExtensionManager.loadWebExtension(path: "/Applications/LanguageTool.app/Contents/PlugIns/LanguageTool.appex/Contents/Resources/")
-        return [emoji!, bitwarden!]
+        let dashlane = WebExtensionManager.loadWebExtension(path: "/Applications/Dashlane.app/Contents/PlugIns/SafariWebExtension (macOS).appex/Contents/Resources/")
+        let nordpass = WebExtensionManager.loadWebExtension(path: "/Applications/NordPass® Password Manager & Digital Vault.app/Contents/PlugIns/NordPass® Password Manager & Digital Vault Extension.appex/Contents/Resources/")
+        let adBlock = WebExtensionManager.loadWebExtension(path: "/Applications/NordPass® Password Manager & Digital Vault.app/Contents/PlugIns/NordPass® Password Manager & Digital Vault Extension.appex/Contents/Resources/")
+        let nightEye = WebExtensionManager.loadWebExtension(path: "/Applications/Night Eye.app/Contents/PlugIns/Night Eye Extension.appex/Contents/Resources/")
+
+        return [emoji!]
     }()
 
     // Context manages the extension's permissions and allows it to inject content, run background logic, show popovers, and display other web-based UI to the user.
@@ -95,6 +102,83 @@ final class WebExtensionManager: NSObject, WebExtensionManaging {
 
     func setUpWebExtensionController(for configuration: WKWebViewConfiguration) {
         configuration._setWebExtensionController(extensionController)
+    }
+
+    func toolbarButtons() -> [MouseOverButton] {
+        return contexts.enumerated().map { (index, context) in
+            let image = context.webExtension.icon(for: CGSize(width: 64, height: 64)) ?? NSImage(named: "Web")!
+            let button = MouseOverButton(image: image, target: self, action: #selector(WebExtensionManager.toolbarButtonClicked))
+            button.tag = index
+            return button
+        }
+    }
+
+    @MainActor 
+    @objc func toolbarButtonClicked(sender: NSButton) {
+        let index = sender.tag
+        let context = contexts[index]
+        // Show dashboard - perform default action
+        context.performAction(for: nil)
+
+        // For debug purposes
+        // Show background script console
+//        showBackgroundConsole(context: context)
+    }
+
+    @MainActor 
+    func buttonForContext(_ context:_WKWebExtensionContext) -> NSButton? {
+        guard let index = contexts.firstIndex(of: context) else {
+            assertionFailure("Unknown context")
+            return nil
+        }
+
+        guard let mainWindowController = WindowControllersManager.shared.lastKeyMainWindowController else {
+            assertionFailure("No main window controller")
+            return nil
+        }
+
+        let button = mainWindowController.mainViewController.navigationBarViewController.rightButtons.arrangedSubviews[index] as? NSButton
+        return button
+    }
+
+    @MainActor
+    private func showPopover(popupWebView: WKWebView, button: NSButton) {
+        popupWebView.configuration.preferences.setValue(true, forKey: "developerExtrasEnabled")
+
+        let popover = NSPopover()
+        popover.behavior = .semitransient
+        let viewController = NSViewController()
+        viewController.view.addSubview(popupWebView)
+        popupWebView.translatesAutoresizingMaskIntoConstraints = false
+        popupWebView.topAnchor.constraint(equalTo: viewController.view.topAnchor, constant: 0).isActive = true
+        popupWebView.leftAnchor.constraint(equalTo: viewController.view.leftAnchor, constant: 0).isActive = true
+        popupWebView.rightAnchor.constraint(equalTo: viewController.view.rightAnchor, constant: 0).isActive = true
+        popupWebView.bottomAnchor.constraint(equalTo: viewController.view.bottomAnchor, constant: 0).isActive = true
+        popover.contentViewController = viewController
+        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .maxY)
+    }
+
+    @MainActor 
+    func showBackgroundConsole(context: _WKWebExtensionContext) {
+        guard let backgroundWebView = context._backgroundWebView else {
+            return
+        }
+        backgroundWebView.configuration.preferences.setValue(true, forKey: "developerExtrasEnabled")
+
+        guard let button = buttonForContext(context) else {
+            return
+        }
+
+        showPopover(popupWebView: backgroundWebView, button: button)
+
+        guard backgroundWebView.responds(to: NSSelectorFromString("_inspector")),
+              let inspector = backgroundWebView.value(forKey: "_inspector") as? NSObject,
+              inspector.responds(to: NSSelectorFromString("showConsole")) else {
+            assertionFailure("_WKInspector does not respond to show")
+            return
+        }
+
+        inspector.perform(NSSelectorFromString("showConsole"), with: nil)
     }
 
     // MARK: - Context
@@ -193,7 +277,14 @@ extension WebExtensionManager: _WKWebExtensionControllerDelegate {
     }
 
     func webExtensionController(_ controller: _WKWebExtensionController, presentPopupFor action: _WKWebExtension.Action, for context: _WKWebExtensionContext) async throws {
+        guard let button = await buttonForContext(context) else {
+            return
+        }
+        guard action.presentsPopup, let popupWebView = action.popupWebView else {
+            return
+        }
 
+        await showPopover(popupWebView: popupWebView, button: button)
     }
 
 }

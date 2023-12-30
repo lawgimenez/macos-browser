@@ -93,8 +93,8 @@ extension Tab: _WKWebExtensionTab {
         return webView.pageZoom
     }
 
-    func setZoomFactor(_ zoomFactor: Double, for context: _WKWebExtensionContext) async throws {
-
+    @MainActor func setZoomFactor(_ zoomFactor: Double, for context: _WKWebExtensionContext) async throws {
+        webView.pageZoom = zoomFactor
     }
 
     func url(for context: _WKWebExtensionContext) -> URL? {
@@ -113,28 +113,28 @@ extension Tab: _WKWebExtensionTab {
         return nil
     }
 
-    func load(_ url: URL, for context: _WKWebExtensionContext) async throws {
-
+    @MainActor func load(_ url: URL, for context: _WKWebExtensionContext) async throws {
+        setContent(.url(url, credential: nil, userEntered: nil))
     }
 
-    func reload(for context: _WKWebExtensionContext) async throws {
-
+    @MainActor func reload(for context: _WKWebExtensionContext) async throws {
+        reload()
     }
 
     func reloadFromOrigin(for context: _WKWebExtensionContext) async throws {
 
     }
 
-    func goBack(for context: _WKWebExtensionContext) async throws {
-
+    @MainActor func goBack(for context: _WKWebExtensionContext) async throws {
+        goBack()
     }
 
-    func goForward(for context: _WKWebExtensionContext) async throws {
-
+    @MainActor func goForward(for context: _WKWebExtensionContext) async throws {
+        goForward()
     }
 
     func activate(for context: _WKWebExtensionContext) async throws {
-
+        
     }
 
     func isSelected(for context: _WKWebExtensionContext) -> Bool {
