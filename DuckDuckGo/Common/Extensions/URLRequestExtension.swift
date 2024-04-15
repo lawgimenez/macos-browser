@@ -40,7 +40,7 @@ extension URLRequest {
         let acceptLanguage = languages.enumerated().map { index, language in
             let q = 1.0 - (Double(index) * 0.1)
             return "\(language);q=\(q)"
-        }.joined(separator: ", ")
+        }.joined(separator: ", ") as String
 
         request.setValue(acceptLanguage,
                          forHTTPHeaderField: HeaderKey.acceptLanguage.rawValue)

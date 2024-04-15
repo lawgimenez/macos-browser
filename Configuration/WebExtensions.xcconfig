@@ -19,5 +19,5 @@
 // Configuration settings file format documentation can be found at:
 // https://help.apple.com/xcode/#/dev745c5c974
 
-FRAMEWORK_SEARCH_PATHS = $(SRCROOT)/../WebKit/WebKitBuild/Release
+FRAMEWORK_SEARCH_PATHS = $(SRCROOT)/../../WebKit/WebKitBuild/Release
 FEATURES = $(FEATURES) WEBKIT_EXTENSIONS
