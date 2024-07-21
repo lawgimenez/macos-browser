@@ -130,6 +130,7 @@ final class TabViewModel {
         if case .url(_, credential: _, source: .pendingStateRestoration) = tab.content {
             updateAddressBarStrings()
         }
+
     }
 
     private func subscribeToUrl() {

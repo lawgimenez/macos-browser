@@ -190,7 +190,7 @@ final class TabBarViewItem: NSCollectionViewItem {
 
     @objc func muteUnmuteSiteAction(_ sender: NSButton) {
         delegate?.tabBarViewItemMuteUnmuteSite(self)
-        setupMuteOrUnmutedIcon()
+//        setupMuteOrUnmutedIcon()
     }
 
     @objc func removeFireproofingAction(_ sender: NSButton) {
@@ -274,6 +274,21 @@ final class TabBarViewItem: NSCollectionViewItem {
         }.store(in: &cancellables)
 
         tabViewModel.$usedPermissions.assign(to: \.usedPermissions, onWeaklyHeld: self).store(in: &cancellables)
+
+        tabViewModel.tab.webView.isPlayingAudioPublisher
+            .sink { isPlaying in
+                if let isPlaying = isPlaying {
+                    if isPlaying {
+                        self.showAudioPlaying()
+                    } else {
+                        self.mutedTabIcon.isHidden = true
+                        self.setupMutedTabIconPosition()
+                    }
+
+                } else {
+                    print("Could not retrieve audio playing status")
+                }
+            }.store(in: &cancellables)
     }
 
     func clear() {
@@ -368,7 +383,7 @@ final class TabBarViewItem: NSCollectionViewItem {
         updateSeparatorView()
         permissionCloseButtonTrailingConstraint.isActive = !closeButton.isHidden
         titleTextField.isHidden = widthStage.isTitleHidden && faviconImageView.image != nil
-        setupMuteOrUnmutedIcon()
+//        setupMuteOrUnmutedIcon()
 
         if mutedTabIcon.isHidden {
             faviconWrapperViewCenterConstraint.priority = titleTextField.isHidden ? .defaultHigh : .defaultLow
@@ -462,9 +477,10 @@ final class TabBarViewItem: NSCollectionViewItem {
     private func setupMutedTabIconVisibility() {
         switch delegate?.tabBarViewItemAudioState(self) {
         case .muted:
+            mutedTabIcon.image = .audioMute
             mutedTabIcon.isHidden = false
-        case .unmuted, .none:
-            mutedTabIcon.isHidden = true
+        case .unmuted, .none: ()
+//            mutedTabIcon.isHidden = true
         }
     }
 
@@ -487,6 +503,24 @@ final class TabBarViewItem: NSCollectionViewItem {
                 titleTextFieldLeadingConstraint.priority = .defaultLow
             }
         }
+    }
+
+    private func showAudioPlaying() {
+        if let audioState = delegate?.tabBarViewItemAudioState(self) {
+            switch audioState {
+            case .muted:
+                mutedTabIcon.image = .audioMute
+                mutedTabIcon.isHidden = false
+                mutedTabIcon.image?.isTemplate = true
+                mutedTabIcon.contentTintColor = .mutedTabIcon
+            case .unmuted:
+                mutedTabIcon.image = .audio
+                mutedTabIcon.isHidden = false
+                mutedTabIcon.image?.isTemplate = true
+                mutedTabIcon.contentTintColor = .mutedTabIcon
+            }
+        }
+        setupMutedTabIconPosition()
     }
 }
 
@@ -645,6 +679,12 @@ extension TabBarViewItem: MouseClickViewDelegate {
         }
         self.isMouseOver = isMouseOver
         view.needsLayout = true
+    }
+
+    func mouseClickView(_ mouseClickView: MouseClickView, mouseDownEvent: NSEvent) {
+        delegate?.tabBarViewItemMuteUnmuteSite(self)
+
+        showAudioPlaying()
     }
 
     func mouseClickView(_ mouseClickView: MouseClickView, otherMouseDownEvent: NSEvent) {
