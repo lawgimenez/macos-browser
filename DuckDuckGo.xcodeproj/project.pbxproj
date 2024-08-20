@@ -2577,6 +2577,16 @@
 		C13909F52B85FD79001626ED /* AutofillDeleteAllPasswordsExecutorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13909F32B85FD79001626ED /* AutofillDeleteAllPasswordsExecutorTests.swift */; };
 		C13909FB2B861039001626ED /* AutofillActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13909FA2B861039001626ED /* AutofillActionPresenter.swift */; };
 		C13909FC2B861039001626ED /* AutofillActionPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13909FA2B861039001626ED /* AutofillActionPresenter.swift */; };
+		C15C61382C746E5300444291 /* FreemiumAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61372C746E5300444291 /* FreemiumAccess.swift */; };
+		C15C61392C746E5300444291 /* FreemiumAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61372C746E5300444291 /* FreemiumAccess.swift */; };
+		C15C613C2C74717C00444291 /* FreemiumPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C613B2C74717C00444291 /* FreemiumPresenter.swift */; };
+		C15C613D2C74717C00444291 /* FreemiumPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C613B2C74717C00444291 /* FreemiumPresenter.swift */; };
+		C15C613F2C7474D600444291 /* FreemiumOnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C613E2C7474D600444291 /* FreemiumOnboardingViewController.swift */; };
+		C15C61402C7474D600444291 /* FreemiumOnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C613E2C7474D600444291 /* FreemiumOnboardingViewController.swift */; };
+		C15C61422C74782300444291 /* FreemiumOnboardingContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61412C74782300444291 /* FreemiumOnboardingContainerView.swift */; };
+		C15C61432C74782300444291 /* FreemiumOnboardingContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61412C74782300444291 /* FreemiumOnboardingContainerView.swift */; };
+		C15C61472C74785200444291 /* FreemiumOnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */; };
+		C15C61482C74785200444291 /* FreemiumOnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */; };
 		C16127EE2BDFB46400966BB9 /* DataImportShortcutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16127ED2BDFB46400966BB9 /* DataImportShortcutsView.swift */; };
 		C16127EF2BDFB46400966BB9 /* DataImportShortcutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16127ED2BDFB46400966BB9 /* DataImportShortcutsView.swift */; };
 		C168B9AC2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C168B9AB2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift */; };
@@ -4247,6 +4257,11 @@
 		C13909EE2B85FD4E001626ED /* AutofillActionExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutofillActionExecutor.swift; sourceTree = "<group>"; };
 		C13909F32B85FD79001626ED /* AutofillDeleteAllPasswordsExecutorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutofillDeleteAllPasswordsExecutorTests.swift; sourceTree = "<group>"; };
 		C13909FA2B861039001626ED /* AutofillActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutofillActionPresenter.swift; sourceTree = "<group>"; };
+		C15C61372C746E5300444291 /* FreemiumAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumAccess.swift; sourceTree = "<group>"; };
+		C15C613B2C74717C00444291 /* FreemiumPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumPresenter.swift; sourceTree = "<group>"; };
+		C15C613E2C7474D600444291 /* FreemiumOnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumOnboardingViewController.swift; sourceTree = "<group>"; };
+		C15C61412C74782300444291 /* FreemiumOnboardingContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumOnboardingContainerView.swift; sourceTree = "<group>"; };
+		C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumOnboardingViewModel.swift; sourceTree = "<group>"; };
 		C16127ED2BDFB46400966BB9 /* DataImportShortcutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImportShortcutsView.swift; sourceTree = "<group>"; };
 		C168B9AB2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AutofillNeverPromptWebsitesManager.swift; sourceTree = "<group>"; };
 		C17CA7AC2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarPopoversTests.swift; sourceTree = "<group>"; };
@@ -6917,6 +6932,7 @@
 				85A0115D25AF1C4700FA6A0C /* FindInPage */,
 				AA6820E825503A21005ED0D5 /* Fire */,
 				4B02197B25E05FAC00ED7DEA /* Fireproofing */,
+				C15C61362C746E1600444291 /* Freemium */,
 				B65536902684409300085A79 /* Geolocation */,
 				AAE75275263B036300B973F8 /* History */,
 				AAE71DB225F66A0900D74437 /* HomePage */,
@@ -8465,6 +8481,34 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		C15C61362C746E1600444291 /* Freemium */ = {
+			isa = PBXGroup;
+			children = (
+				C15C61452C74782C00444291 /* ViewModel */,
+				C15C61442C74782600444291 /* View */,
+				C15C61372C746E5300444291 /* FreemiumAccess.swift */,
+				C15C613B2C74717C00444291 /* FreemiumPresenter.swift */,
+				C15C613E2C7474D600444291 /* FreemiumOnboardingViewController.swift */,
+			);
+			path = Freemium;
+			sourceTree = "<group>";
+		};
+		C15C61442C74782600444291 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				C15C61412C74782300444291 /* FreemiumOnboardingContainerView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		C15C61452C74782C00444291 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
 		C17CA7AF2B9B52EB008EC3C1 /* View */ = {
 			isa = PBXGroup;
 			children = (
@@ -9933,6 +9977,7 @@
 				BB7B5F992C4ED73800BA4AF8 /* BookmarksSearchAndSortMetrics.swift in Sources */,
 				B60D644A2AAF1B7C00B26F50 /* AddressBarTextSelectionNavigation.swift in Sources */,
 				1D01A3D52B88CF7700FE8150 /* AccessibilityPreferences.swift in Sources */,
+				C15C61392C746E5300444291 /* FreemiumAccess.swift in Sources */,
 				3706FA98293F65D500E42796 /* SecureVaultSorting.swift in Sources */,
 				1DEDB3652C19934C006B6D1B /* MoreOptionsMenuButton.swift in Sources */,
 				3706FA99293F65D500E42796 /* PreferencesSidebarModel.swift in Sources */,
@@ -9960,6 +10005,7 @@
 				3706FAAC293F65D500E42796 /* CrashReporter.swift in Sources */,
 				3706FAAD293F65D500E42796 /* BadgeNotificationAnimationModel.swift in Sources */,
 				3706FAAE293F65D500E42796 /* HyperLink.swift in Sources */,
+				C15C61482C74785200444291 /* FreemiumOnboardingViewModel.swift in Sources */,
 				3706FAAF293F65D500E42796 /* PasteboardWriting.swift in Sources */,
 				7B5A23692C468233007213AC /* ExcludedDomainsViewController.swift in Sources */,
 				B6E3E5512BBFCDEE00A41922 /* OpenDownloadsCellView.swift in Sources */,
@@ -10154,6 +10200,7 @@
 				3706FB35293F65D500E42796 /* FlatButton.swift in Sources */,
 				3706FB36293F65D500E42796 /* PinnedTabView.swift in Sources */,
 				3706FB37293F65D500E42796 /* DataEncryption.swift in Sources */,
+				C15C613D2C74717C00444291 /* FreemiumPresenter.swift in Sources */,
 				56BA1E762BAAF70F001CF69F /* SSLErrorPageTabExtension.swift in Sources */,
 				4B9DB0362A983B24000927DB /* WaitlistTermsAndConditionsView.swift in Sources */,
 				37197EA82942443D00394917 /* BrowserTabViewController.swift in Sources */,
@@ -10285,6 +10332,7 @@
 				3706FB8D293F65D500E42796 /* BookmarkTreeController.swift in Sources */,
 				B66260E129AC6EBD00E9E3EE /* HistoryTabExtension.swift in Sources */,
 				3706FB8E293F65D500E42796 /* FirefoxEncryptionKeyReader.swift in Sources */,
+				C15C61432C74782300444291 /* FreemiumOnboardingContainerView.swift in Sources */,
 				3706FB8F293F65D500E42796 /* BookmarkManagementSplitViewController.swift in Sources */,
 				316913272BD2B76F0051B46D /* DataBrokerPrerequisitesStatusVerifier.swift in Sources */,
 				3706FB90293F65D500E42796 /* CookieManagedNotificationContainerView.swift in Sources */,
@@ -10551,6 +10599,7 @@
 				B6B140892ABDBCC1004F8E85 /* HoverTrackingArea.swift in Sources */,
 				3706FC36293F65D500E42796 /* LongPressButton.swift in Sources */,
 				3706FC37293F65D500E42796 /* CoreDataStore.swift in Sources */,
+				C15C61402C7474D600444291 /* FreemiumOnboardingViewController.swift in Sources */,
 				3706FC38293F65D500E42796 /* BundleExtension.swift in Sources */,
 				4B9DB04B2A983B24000927DB /* NotificationService.swift in Sources */,
 				3706FC3A293F65D500E42796 /* NSOpenPanelExtensions.swift in Sources */,
@@ -11567,6 +11616,7 @@
 				AAC5E4D025D6A709007F5990 /* Bookmark.swift in Sources */,
 				4B0EF7262B578095009D6481 /* AppVersionExtension.swift in Sources */,
 				4BBDEE9328FC14760092FAA6 /* ConnectBitwardenViewModel.swift in Sources */,
+				C15C613F2C7474D600444291 /* FreemiumOnboardingViewController.swift in Sources */,
 				4B5A4F4C27F3A5AA008FBD88 /* NSNotificationName+DataImport.swift in Sources */,
 				B64C853826944B880048FEBE /* StoredPermission.swift in Sources */,
 				AAE246F8270A406200BEEAEE /* FirePopoverCollectionViewHeader.swift in Sources */,
@@ -11628,6 +11678,7 @@
 				85774B032A71CDD000DE0561 /* BlockMenuItem.swift in Sources */,
 				4B9292DB2667125D00AD2C21 /* ContextualMenu.swift in Sources */,
 				AA68C3D32490ED62001B8783 /* NavigationBarViewController.swift in Sources */,
+				C15C613C2C74717C00444291 /* FreemiumPresenter.swift in Sources */,
 				AA585DAF2490E6E600E9A3E2 /* MainViewController.swift in Sources */,
 				F1D43AEE2B98D8DF00BAB743 /* MainMenuActions+VanillaBrowser.swift in Sources */,
 				37F19A6A28E2F2D000740DC6 /* DuckPlayer.swift in Sources */,
@@ -11664,6 +11715,7 @@
 				B602E8162A1E2570006D261F /* URL+NetworkProtection.swift in Sources */,
 				CB6BCDF927C6BEFF00CC76DC /* PrivacyFeatures.swift in Sources */,
 				378F44EB29B4C73E00899924 /* ViewExtension.swift in Sources */,
+				C15C61422C74782300444291 /* FreemiumOnboardingContainerView.swift in Sources */,
 				B6DB3CF926A00E2D00D459B7 /* AVCaptureDevice+SwizzledAuthState.swift in Sources */,
 				1E0C72062ABC63BD00802009 /* SubscriptionPagesUserScript.swift in Sources */,
 				AAAB9116288EB46B00A057A9 /* VisitMenuItem.swift in Sources */,
@@ -11724,6 +11776,7 @@
 				7BD3AF5D2A8E7AF1006F9F56 /* KeychainType+ClientDefault.swift in Sources */,
 				370A34B12AB24E3700C77F7C /* SyncDebugMenu.swift in Sources */,
 				9FDA6C212B79A59D00E099A9 /* BookmarkFavoriteView.swift in Sources */,
+				C15C61382C746E5300444291 /* FreemiumAccess.swift in Sources */,
 				AAC5E4C725D6A6E8007F5990 /* AddBookmarkPopover.swift in Sources */,
 				B6F7127E29F6779000594A45 /* QRSharingService.swift in Sources */,
 				3768D83B2C24C0A8004120AE /* RemoteMessageViewModel.swift in Sources */,
@@ -11928,6 +11981,7 @@
 				7B60AFFF2C51426A008E32A3 /* VPNURLEventHandler.swift in Sources */,
 				D64A5FF82AEA5C2B00B6D6E7 /* HomeButtonMenuFactory.swift in Sources */,
 				37A6A8F62AFCCA59008580A3 /* FaviconsFetcherOnboardingViewController.swift in Sources */,
+				C15C61472C74785200444291 /* FreemiumOnboardingViewModel.swift in Sources */,
 				AA3F895324C18AD500628DDE /* SuggestionViewModel.swift in Sources */,
 				4B9292A326670D2A00AD2C21 /* BookmarkManagedObject.swift in Sources */,
 				4B723E1326B0007A00E14D75 /* CSVLoginExporter.swift in Sources */,

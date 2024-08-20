@@ -710,6 +710,9 @@
         }
       }
     },
+    "Accept" : {
+
+    },
     "action-cannot-be-undone" : {
       "comment" : "Text used in alerts to warn user that a given action cannot be undone",
       "extractionState" : "extracted_with_value",
@@ -1461,6 +1464,9 @@
           }
         }
       }
+    },
+    "Agree and Continue" : {
+
     },
     "alert.sync-bookmarks-bad-data-error-description" : {
       "comment" : "Description for alert shown when sync error occurs because of bad data",
@@ -12151,6 +12157,9 @@
         }
       }
     },
+    "Cancel" : {
+
+    },
     "cannot.open.file.alert.header" : {
       "comment" : "Header of the alert dialog informing user it is not possible to open the file",
       "extractionState" : "extracted_with_value",
@@ -12616,6 +12625,9 @@
           }
         }
       }
+    },
+    "Close" : {
+
     },
     "close.all.other.tabs" : {
       "comment" : "Menu item",
@@ -28407,6 +28419,9 @@
           }
         }
       }
+    },
+    "Lots of text here" : {
+
     },
     "macOS version" : {
       "comment" : "Data import failure Report dialog description of a report field providing user‘s macOS version",
@@ -54961,6 +54976,12 @@
         }
       }
     },
+    "Terms and Conditions" : {
+
+    },
+    "Test" : {
+
+    },
     "Text Replacement" : {
       "comment" : "Main Menu Edit-Substitutions item",
       "localizations" : {
@@ -55172,6 +55193,9 @@
           }
         }
       }
+    },
+    "Title" : {
+
     },
     "tooltip.addToFavorites" : {
       "comment" : "Tooltip for add to favorites button",
