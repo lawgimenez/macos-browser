@@ -301,7 +301,7 @@
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
                                         <connections>
-                                            <action selector="freemiumPIRAction:" target="o2v-eH-jTI" id="02g-7g-3IA"/>
+                                            <action selector="freemiumPIRButtonAction:" target="o2v-eH-jTI" id="kTA-r2-Z9J"/>
                                         </connections>
                                     </button>
                                     <button translatesAutoresizingMaskIntoConstraints="NO" id="iIF-Ky-unr" customClass="MoreOptionsMenuButton" customModule="DuckDuckGo_Privacy_Browser" customModuleProvider="target">

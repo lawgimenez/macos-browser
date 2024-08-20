@@ -296,8 +296,8 @@ final class NavigationBarViewController: NSViewController {
         toggleNetworkProtectionPopover()
     }
 
-    @IBAction func freemiumPIRAction(_ sender: Any) {
-
+    @IBAction func freemiumPIRButtonAction(_ sender: Any) {
+        DefaultFreemiumPresenter.showFreemiumPIR(freemiumState: false)
     }
 
     private func toggleNetworkProtectionPopover() {
@@ -1034,7 +1034,7 @@ extension NavigationBarViewController: NSMenuDelegate {
         freemiumPIRButton.menu = menu
         freemiumPIRButton.toolTip = "Show Freemium PIR Shortcut"
 
-        if LocalPinningManager.shared.isPinned(.freemiumPIR) {
+        if LocalPinningManager.shared.isPinned(.freemiumPIR) && DefaultFreemiumAccess().isEligible {
             freemiumPIRButton.isHidden = false
         } else {
             freemiumPIRButton.isHidden = true
