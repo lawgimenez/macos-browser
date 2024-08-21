@@ -2591,6 +2591,10 @@
 		C16127EF2BDFB46400966BB9 /* DataImportShortcutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16127ED2BDFB46400966BB9 /* DataImportShortcutsView.swift */; };
 		C168B9AC2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C168B9AB2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift */; };
 		C168B9AD2B31DC7F001AFAD9 /* AutofillNeverPromptWebsitesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C168B9AB2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift */; };
+		C16DD35D2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16DD35C2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift */; };
+		C16DD35E2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16DD35C2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift */; };
+		C16DD3602C76201600EF1824 /* BadgedMouseOverButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16DD35F2C76201600EF1824 /* BadgedMouseOverButton.swift */; };
+		C16DD3612C76201600EF1824 /* BadgedMouseOverButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16DD35F2C76201600EF1824 /* BadgedMouseOverButton.swift */; };
 		C17CA7AD2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17CA7AC2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift */; };
 		C17CA7AE2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17CA7AC2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift */; };
 		C17CA7B22B9B5317008EC3C1 /* MockAutofillPopoverPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17CA7B12B9B5317008EC3C1 /* MockAutofillPopoverPresenter.swift */; };
@@ -4264,6 +4268,8 @@
 		C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumOnboardingViewModel.swift; sourceTree = "<group>"; };
 		C16127ED2BDFB46400966BB9 /* DataImportShortcutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImportShortcutsView.swift; sourceTree = "<group>"; };
 		C168B9AB2B31DC7E001AFAD9 /* AutofillNeverPromptWebsitesManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AutofillNeverPromptWebsitesManager.swift; sourceTree = "<group>"; };
+		C16DD35C2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreemiumPIRShortcutButtonModel.swift; sourceTree = "<group>"; };
+		C16DD35F2C76201600EF1824 /* BadgedMouseOverButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgedMouseOverButton.swift; sourceTree = "<group>"; };
 		C17CA7AC2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarPopoversTests.swift; sourceTree = "<group>"; };
 		C17CA7B12B9B5317008EC3C1 /* MockAutofillPopoverPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAutofillPopoverPresenter.swift; sourceTree = "<group>"; };
 		C1B1CBE02BE1915100B6049C /* DataImportShortcutsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImportShortcutsViewModel.swift; sourceTree = "<group>"; };
@@ -6401,6 +6407,7 @@
 				B693954226F04BE90015B914 /* ShadowView.swift */,
 				4BDFA4AD27BF19E500648192 /* ToggleableScrollView.swift */,
 				B693954526F04BEA0015B914 /* WindowDraggingView.swift */,
+				C16DD35F2C76201600EF1824 /* BadgedMouseOverButton.swift */,
 			);
 			path = AppKit;
 			sourceTree = "<group>";
@@ -8484,7 +8491,7 @@
 		C15C61362C746E1600444291 /* Freemium */ = {
 			isa = PBXGroup;
 			children = (
-				C15C61452C74782C00444291 /* ViewModel */,
+				C15C61452C74782C00444291 /* Model */,
 				C15C61442C74782600444291 /* View */,
 				C15C61372C746E5300444291 /* FreemiumAccess.swift */,
 				C15C613B2C74717C00444291 /* FreemiumPresenter.swift */,
@@ -8501,12 +8508,13 @@
 			path = View;
 			sourceTree = "<group>";
 		};
-		C15C61452C74782C00444291 /* ViewModel */ = {
+		C15C61452C74782C00444291 /* Model */ = {
 			isa = PBXGroup;
 			children = (
 				C15C61462C74785200444291 /* FreemiumOnboardingViewModel.swift */,
+				C16DD35C2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift */,
 			);
-			path = ViewModel;
+			path = Model;
 			sourceTree = "<group>";
 		};
 		C17CA7AF2B9B52EB008EC3C1 /* View */ = {
@@ -10426,6 +10434,7 @@
 				987799F72999996B005D8EB6 /* BookmarkDatabase.swift in Sources */,
 				F1C5763F2BFF972900C78647 /* SubscriptionUIHandling.swift in Sources */,
 				BBE013EB2C5BFD660025F2C6 /* BookmarksEmptyStateContent.swift in Sources */,
+				C16DD3612C76201600EF1824 /* BadgedMouseOverButton.swift in Sources */,
 				BDA7647D2BC497BE00D0400C /* DefaultVPNLocationFormatter.swift in Sources */,
 				3706FBCC293F65D500E42796 /* CustomRoundedCornersShape.swift in Sources */,
 				3706FBCD293F65D500E42796 /* LocaleExtension.swift in Sources */,
@@ -10717,6 +10726,7 @@
 				3706FC83293F65D500E42796 /* PopoverMessageViewController.swift in Sources */,
 				7B5A23702C46A116007213AC /* ExcludedDomainsModel.swift in Sources */,
 				4BF97ADA2B43C5DC00EB4240 /* VPNFeedbackCategory.swift in Sources */,
+				C16DD35E2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift in Sources */,
 				9D9AE86E2AA76D1F0026E7DC /* LoginItem+NetworkProtection.swift in Sources */,
 				3707C721294B5D2900682A9F /* WKMenuItemIdentifier.swift in Sources */,
 				3706FEBE293F6EFF00E42796 /* BWMessageIdGenerator.swift in Sources */,
@@ -12041,6 +12051,7 @@
 				4B41EDA72B1543C9001EEDF4 /* PreferencesVPNView.swift in Sources */,
 				9FA173DA2B79BD8A00EE4E6E /* BookmarkDialogContainerView.swift in Sources */,
 				373A1AA8283ED1B900586521 /* BookmarkHTMLReader.swift in Sources */,
+				C16DD3602C76201600EF1824 /* BadgedMouseOverButton.swift in Sources */,
 				B68458B825C7E8B200DC17B6 /* Tab+NSSecureCoding.swift in Sources */,
 				85378DA0274E6F42007C5CBF /* NSNotificationName+EmailManager.swift in Sources */,
 				1DDC84FF2B835BC000670238 /* SearchPreferences.swift in Sources */,
@@ -12183,6 +12194,7 @@
 				377D801C2AB47FBB002AF251 /* FavoritesDisplayModeSyncHandler.swift in Sources */,
 				4B5FF67826B602B100D42879 /* FirefoxDataImporter.swift in Sources */,
 				37AFCE8B27DB69BC00471A10 /* PreferencesGeneralView.swift in Sources */,
+				C16DD35D2C760CD600EF1824 /* FreemiumPIRShortcutButtonModel.swift in Sources */,
 				37BF3F22286F0A7A00BD9014 /* PinnedTabsView.swift in Sources */,
 				37FD78112A29EBD100B36DB1 /* SyncErrorHandler.swift in Sources */,
 				AA8EDF2424923E980071C2E8 /* URLExtension.swift in Sources */,

@@ -45,7 +45,7 @@ final class NavigationBarViewController: NSViewController {
     @IBOutlet weak var homeButtonSeparator: NSBox!
     @IBOutlet weak var downloadsButton: MouseOverButton!
     @IBOutlet weak var networkProtectionButton: MouseOverButton!
-    @IBOutlet weak var freemiumPIRButton: MouseOverButton!
+    @IBOutlet weak var freemiumPIRButton: BadgedMouseOverbutton!
     @IBOutlet weak var navigationButtons: NSStackView!
     @IBOutlet weak var addressBarContainer: NSView!
     @IBOutlet weak var daxLogo: NSImageView!
@@ -109,6 +109,8 @@ final class NavigationBarViewController: NSViewController {
 
     private let networkProtectionButtonModel: NetworkProtectionNavBarButtonModel
     private let networkProtectionFeatureActivation: NetworkProtectionFeatureActivation
+
+    private lazy var freemiumPIRShortcutButtonModel = FreemiumPIRShortcutButtonModel()
 
     static func create(tabCollectionViewModel: TabCollectionViewModel, isBurner: Bool,
                        networkProtectionFeatureActivation: NetworkProtectionFeatureActivation = NetworkProtectionKeychainTokenStore(),
@@ -199,6 +201,8 @@ final class NavigationBarViewController: NSViewController {
                 .leading: .leading(multiplier: 1.0, const: 72)
             ]))
         }
+
+        freemiumPIRShortcutButtonModel.observeScan()
     }
 
     @IBSegueAction func createAddressBarViewController(_ coder: NSCoder) -> AddressBarViewController? {
@@ -1039,6 +1043,13 @@ extension NavigationBarViewController: NSMenuDelegate {
         } else {
             freemiumPIRButton.isHidden = true
         }
+
+        freemiumPIRShortcutButtonModel.$scanResultCount
+            .receive(on: RunLoop.main)
+            .sink { [weak self] scanResultCount in
+                self?.freemiumPIRButton.badgeCount = scanResultCount
+            }
+            .store(in: &cancellables)
     }
 
 }
