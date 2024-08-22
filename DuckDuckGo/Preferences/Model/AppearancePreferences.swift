@@ -32,6 +32,7 @@ protocol AppearancePreferencesPersistor {
     var showBookmarksBar: Bool { get set }
     var bookmarksBarAppearance: BookmarksBarAppearance { get set }
     var homeButtonPosition: HomeButtonPosition { get set }
+    var isPromotionVisible: Bool { get set }
 }
 
 struct AppearancePreferencesUserDefaultsPersistor: AppearancePreferencesPersistor {
@@ -76,6 +77,9 @@ struct AppearancePreferencesUserDefaultsPersistor: AppearancePreferencesPersisto
             }
         }
     }
+
+    @UserDefaultsWrapper(key: .homePageIsPromotionVisible, defaultValue: false)
+    var isPromotionVisible: Bool
 }
 
 enum HomeButtonPosition: String, CaseIterable {
@@ -225,6 +229,12 @@ final class AppearancePreferences: ObservableObject {
         return privacyConfig.isEnabled(featureKey: .newTabContinueSetUp) && osVersion.majorVersion >= 12
     }
 
+    @Published var isPromotionVisible: Bool {
+        didSet {
+            persistor.isPromotionVisible = isPromotionVisible
+        }
+    }
+
     func updateUserInterfaceStyle() {
         NSApp.appearance = currentThemeName.appearance
     }
@@ -240,6 +250,7 @@ final class AppearancePreferences: ObservableObject {
         showBookmarksBar = persistor.showBookmarksBar
         bookmarksBarAppearance = persistor.bookmarksBarAppearance
         homeButtonPosition = persistor.homeButtonPosition
+        isPromotionVisible = persistor.isPromotionVisible
     }
 
     private var persistor: AppearancePreferencesPersistor

@@ -44,6 +44,7 @@ final class HomePageViewController: NSViewController {
     var defaultBrowserModel: HomePage.Models.DefaultBrowserModel!
     var recentlyVisitedModel: HomePage.Models.RecentlyVisitedModel!
     var featuresModel: HomePage.Models.ContinueSetUpModel!
+    var promotionModel: PromotionViewModel!
     let accessibilityPreferences: AccessibilityPreferences
     let appearancePreferences: AppearancePreferences
     let defaultBrowserPreferences: DefaultBrowserPreferences
@@ -82,6 +83,7 @@ final class HomePageViewController: NSViewController {
         defaultBrowserModel = createDefaultBrowserModel()
         recentlyVisitedModel = createRecentlyVisitedModel()
         featuresModel = createFeatureModel()
+        promotionModel = createPromotionModel()
 
         refreshModels()
 
@@ -93,6 +95,7 @@ final class HomePageViewController: NSViewController {
             .environmentObject(accessibilityPreferences)
             .environmentObject(appearancePreferences)
             .environmentObject(Application.appDelegate.activeRemoteMessageModel)
+            .environmentObject(promotionModel)
             .onTapGesture { [weak self] in
                 // Remove focus from the address bar if interacting with this view.
                 self?.view.makeMeFirstResponder()
@@ -157,6 +160,25 @@ final class HomePageViewController: NSViewController {
             tabCollectionViewModel: tabCollectionViewModel,
             duckPlayerPreferences: DuckPlayerPreferencesUserDefaultsPersistor()
         )
+    }
+
+    func createPromotionModel() -> PromotionViewModel {
+
+        appearancePreferences.isPromotionVisible = true
+
+        let image = NSImage.gift96.resized(to: NSSize(width: 48, height: 48))!
+        let description = "Find out what brokers have your personal information with a free scan."
+        let actionButtonText = "Free Scan"
+
+        return PromotionViewModel(image: image,
+                                  description: description,
+                                  proceedButtonText: actionButtonText,
+                                  proceedAction: {
+            DefaultFreemiumPresenter.showFreemiumPIR(freemiumState: false)
+        },
+                                  closeAction: { [weak self] in
+            self?.appearancePreferences.isPromotionVisible = false
+        })
     }
 
     func createDefaultBrowserModel() -> HomePage.Models.DefaultBrowserModel {

@@ -18,16 +18,68 @@
 
 import SwiftUI
 
+final class PromotionViewModel: ObservableObject {
+
+    let image: NSImage
+    let description: String
+    let proceedButtonText: String
+    let proceedAction: () -> Void
+    let closeAction: () -> Void
+
+    init(image: NSImage, description: String, proceedButtonText: String, proceedAction: @escaping () -> Void, closeAction: @escaping () -> Void) {
+        self.image = image
+        self.description = description
+        self.proceedButtonText = proceedButtonText
+        self.proceedAction = proceedAction
+        self.closeAction = closeAction
+    }
+}
+
+extension PromotionViewModel {
+    static var freemiumPIR: PromotionViewModel {
+        let image = NSImage.gift96.resized(to: NSSize(width: 48, height: 48))!
+        let description = "Find out what brokers have your personal information with a free scan."
+        let actionButtonText = "Free Scan"
+
+        return PromotionViewModel(image: image,
+                                  description: description,
+                                  proceedButtonText: actionButtonText,
+                                  proceedAction: {},
+                                  closeAction: {})
+    }
+}
+
 extension HomePage.Views {
+
     struct PromotionView: View {
+
+        @EnvironmentObject var model: PromotionViewModel
+
         var body: some View {
-            Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+            HStack {
+                Image(nsImage: model.image)
+                Spacer()
+                Text(model.description)
+                Spacer()
+                Button(action: {
+                    model.proceedAction()
+                }) {
+                    Text(model.proceedButtonText)
+                        .padding(5)
+                }
+                .font(.title3)
+                CloseButton(icon: .close) {
+                    model.closeAction()
+                }
+            }
+            .padding(20)
+            .background(Color.blackWhite4)
+            .roundedBorder()
         }
     }
 }
 
-
-
 #Preview {
     HomePage.Views.PromotionView()
+        .environmentObject(PromotionViewModel.freemiumPIR)
 }

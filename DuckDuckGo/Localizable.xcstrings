@@ -20095,6 +20095,9 @@
         }
       }
     },
+    "Find out what brokers have your personal information with a free scan." : {
+
+    },
     "find-in-page.text-field.placeholder" : {
       "comment" : "Placeholder text for the text field where the user inputs strings to searcg in the web page",
       "extractionState" : "extracted_with_value",
@@ -22314,6 +22317,9 @@
           }
         }
       }
+    },
+    "Free Scan" : {
+
     },
     "generic.delete.button" : {
       "comment" : "Label of a button that allows the user to delete an item",

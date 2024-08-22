@@ -66,6 +66,8 @@ extension HomePage.Views {
                             remoteMessage()
 
                             PromotionView()
+                                .padding(.bottom, 16)
+                                .visibility(model.isPromotionVisible ? .visible : .gone)
 
                             if includingContinueSetUpCards {
                                 ContinueSetUpView()
