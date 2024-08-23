@@ -2607,6 +2607,8 @@
 		C18BF9D22C736C9700ED6B8A /* Freemium in Frameworks */ = {isa = PBXBuildFile; productRef = C18BF9D12C736C9700ED6B8A /* Freemium */; };
 		C1B1CBE12BE1915100B6049C /* DataImportShortcutsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B1CBE02BE1915100B6049C /* DataImportShortcutsViewModel.swift */; };
 		C1B1CBE22BE1915100B6049C /* DataImportShortcutsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B1CBE02BE1915100B6049C /* DataImportShortcutsViewModel.swift */; };
+		C1D583D72C78DBEE001C4DE9 /* PIRScanProgressChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D583D62C78DBEE001C4DE9 /* PIRScanProgressChecker.swift */; };
+		C1D583D82C78DBEE001C4DE9 /* PIRScanProgressChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D583D62C78DBEE001C4DE9 /* PIRScanProgressChecker.swift */; };
 		C1D8BE452C1739E70057E426 /* DataBrokerProtectionMocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D8BE442C1739E70057E426 /* DataBrokerProtectionMocks.swift */; };
 		C1D8BE462C1739EC0057E426 /* DataBrokerProtectionMocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D8BE442C1739E70057E426 /* DataBrokerProtectionMocks.swift */; };
 		C1DAF3B52B9A44860059244F /* AutofillPopoverPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DAF3B42B9A44860059244F /* AutofillPopoverPresenter.swift */; };
@@ -4276,6 +4278,7 @@
 		C17CA7AC2B9B52E6008EC3C1 /* NavigationBarPopoversTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarPopoversTests.swift; sourceTree = "<group>"; };
 		C17CA7B12B9B5317008EC3C1 /* MockAutofillPopoverPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAutofillPopoverPresenter.swift; sourceTree = "<group>"; };
 		C1B1CBE02BE1915100B6049C /* DataImportShortcutsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataImportShortcutsViewModel.swift; sourceTree = "<group>"; };
+		C1D583D62C78DBEE001C4DE9 /* PIRScanProgressChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PIRScanProgressChecker.swift; sourceTree = "<group>"; };
 		C1D8BE442C1739E70057E426 /* DataBrokerProtectionMocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBrokerProtectionMocks.swift; sourceTree = "<group>"; };
 		C1DAF3B42B9A44860059244F /* AutofillPopoverPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutofillPopoverPresenter.swift; sourceTree = "<group>"; };
 		C1E961E72B879E4D001760E1 /* MockAutofillActionPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAutofillActionPresenter.swift; sourceTree = "<group>"; };
@@ -8495,6 +8498,7 @@
 		C15C61362C746E1600444291 /* Freemium */ = {
 			isa = PBXGroup;
 			children = (
+				C1D583D52C78DB54001C4DE9 /* PIR */,
 				C15C61452C74782C00444291 /* Model */,
 				C15C61442C74782600444291 /* View */,
 				C15C61372C746E5300444291 /* FreemiumAccess.swift */,
@@ -8535,6 +8539,14 @@
 				C17CA7B12B9B5317008EC3C1 /* MockAutofillPopoverPresenter.swift */,
 			);
 			path = Mocks;
+			sourceTree = "<group>";
+		};
+		C1D583D52C78DB54001C4DE9 /* PIR */ = {
+			isa = PBXGroup;
+			children = (
+				C1D583D62C78DBEE001C4DE9 /* PIRScanProgressChecker.swift */,
+			);
+			path = PIR;
 			sourceTree = "<group>";
 		};
 		C1D8BE422C1739BA0057E426 /* Mocks */ = {
@@ -10639,6 +10651,7 @@
 				3706FC48293F65D500E42796 /* HomePage.swift in Sources */,
 				56A0543F2C215FB3007D8FAB /* OnboardingUserScript.swift in Sources */,
 				3706FC49293F65D500E42796 /* RoundedSelectionRowView.swift in Sources */,
+				C1D583D82C78DBEE001C4DE9 /* PIRScanProgressChecker.swift in Sources */,
 				4B9DB01E2A983B24000927DB /* Waitlist.swift in Sources */,
 				3706FC4A293F65D500E42796 /* LocalStatisticsStore.swift in Sources */,
 				3706FC4B293F65D500E42796 /* BackForwardListItem.swift in Sources */,
@@ -11499,6 +11512,7 @@
 				1430DFF524D0580F00B8978C /* TabBarViewController.swift in Sources */,
 				B62B483E2ADE48DE000DECE5 /* ArrayBuilder.swift in Sources */,
 				4B92929B26670D2A00AD2C21 /* BookmarkOutlineViewDataSource.swift in Sources */,
+				C1D583D72C78DBEE001C4DE9 /* PIRScanProgressChecker.swift in Sources */,
 				56D145EB29E6C99B00E3488A /* DataImportStatusProviding.swift in Sources */,
 				31D5375C291D944100407A95 /* PasswordManagementBitwardenItemView.swift in Sources */,
 				1D9297BF2C1B062900A38521 /* ApplicationUpdateDetector.swift in Sources */,

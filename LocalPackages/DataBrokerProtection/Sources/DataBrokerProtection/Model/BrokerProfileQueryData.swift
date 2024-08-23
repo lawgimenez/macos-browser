@@ -51,3 +51,26 @@ public struct BrokerProfileQueryData: Sendable {
         self.optOutJobData = optOutJobData
     }
 }
+
+extension BrokerProfileQueryData {
+
+    public static func scansComplete(from queryData: [BrokerProfileQueryData]) -> Int {
+        let withoutDeprecated = queryData.filter { !$0.profileQuery.deprecated }
+
+        let groupedByBroker = Dictionary(grouping: withoutDeprecated, by: { $0.dataBroker.name }).values
+
+        let totalScans = groupedByBroker.reduce(0) { accumulator, brokerQueryData in
+            return accumulator + brokerQueryData.totalScans
+        }
+
+        let withSortedGroups = groupedByBroker.map { $0.sortedByLastRunDate() }
+
+        let sorted = withSortedGroups.sortedByLastRunDate()
+
+        let partiallyScannedBrokers = sorted.flatMap { brokerQueryGroup in
+            brokerQueryGroup.scannedBrokers
+        }
+
+        return partiallyScannedBrokers.count
+    }
+}

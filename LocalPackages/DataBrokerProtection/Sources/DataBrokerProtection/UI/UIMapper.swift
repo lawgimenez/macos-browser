@@ -366,7 +366,7 @@ private extension Optional where Wrapped == Date {
     }
 }
 
-private extension Array where Element == [BrokerProfileQueryData] {
+extension Array where Element == [BrokerProfileQueryData] {
 
     /// Sorts the 2-dimensional array in ascending order based on the `lastRunDate` value of the first element of each internal array
     ///
@@ -385,7 +385,7 @@ private extension Array where Element == [BrokerProfileQueryData] {
     }
 }
 
-fileprivate extension Array where Element == BrokerProfileQueryData {
+extension Array where Element == BrokerProfileQueryData {
 
     typealias ScannedBroker = DBPUIScanProgress.ScannedBroker
 

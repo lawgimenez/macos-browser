@@ -49,6 +49,7 @@ final class HomePageViewController: NSViewController {
     let appearancePreferences: AppearancePreferences
     let defaultBrowserPreferences: DefaultBrowserPreferences
     var cancellables = Set<AnyCancellable>()
+    let progressChecker: DefaultPIRScanProgressChecker!
 
     @UserDefaultsWrapper(key: .defaultBrowserDismissed, defaultValue: false)
     var defaultBrowserDismissed: Bool
@@ -74,6 +75,10 @@ final class HomePageViewController: NSViewController {
         self.accessibilityPreferences = accessibilityPreferences
         self.appearancePreferences = appearancePreferences
         self.defaultBrowserPreferences = defaultBrowserPreferences
+
+        self.progressChecker = DefaultPIRScanProgressChecker() {
+            print("Woohoo")
+        }
 
         super.init(nibName: nil, bundle: nil)
     }
