@@ -33,7 +33,8 @@ public protocol DBPLoginItemStatusChecker {
 
 /// This is the XPC interface with parameters that can be packed properly
 @objc
-protocol XPCClientInterface: NSObjectProtocol {
+protocol XPCClientInterface: AnyObject {
+    func firstScanComplete()
 }
 
 public final class DataBrokerProtectionIPCClient: NSObject {
@@ -161,4 +162,7 @@ extension DataBrokerProtectionIPCClient: IPCServerInterface {
 // MARK: - Incoming communication from the server
 
 extension DataBrokerProtectionIPCClient: XPCClientInterface {
+    public func firstScanComplete() {
+        print("First Scan Complete!")
+    }
 }

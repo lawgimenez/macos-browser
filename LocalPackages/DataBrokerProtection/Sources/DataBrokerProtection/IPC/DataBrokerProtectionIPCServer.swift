@@ -118,7 +118,7 @@ protocol XPCServerInterface {
     func getDebugMetadata(completion: @escaping (DBPBackgroundAgentMetadata?) -> Void)
 }
 
-protocol DataBrokerProtectionIPCServer: IPCClientInterface, XPCServerInterface {
+protocol DataBrokerProtectionIPCServer: IPCClientInterface, XPCServerInterface, XPCClientInterface {
     var serverDelegate: DataBrokerProtectionAppToAgentInterface? { get set }
 
     init(machServiceName: String)
@@ -152,7 +152,15 @@ public final class DefaultDataBrokerProtectionIPCServer: DataBrokerProtectionIPC
 
 // MARK: - Outgoing communication to the clients
 
-extension DefaultDataBrokerProtectionIPCServer: IPCClientInterface {
+extension DefaultDataBrokerProtectionIPCServer {
+    public func firstScanComplete() {
+        Task {
+            try? await Task.sleep(nanoseconds: 10000000)
+            xpc.forEachClient { client in
+                client.firstScanComplete()
+            }
+        }
+    }
 }
 
 // MARK: - Incoming communication from a client

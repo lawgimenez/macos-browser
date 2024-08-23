@@ -134,6 +134,7 @@ public final class DataBrokerProtectionAgentManager {
         self.activityScheduler.delegate = self
         self.ipcServer.serverDelegate = self
         self.ipcServer.activate()
+        self.ipcServer.firstScanComplete()
     }
 
     public func agentFinishedLaunching() {
