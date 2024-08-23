@@ -31,7 +31,7 @@ struct DefaultFreemiumAccess: FreemiumAccess {
 
         // TODO: Implement Freemium Eligibility Criteria
         /*
-         - Feature Flag && PP Eligible && NOT Subscribed
+         - Feature Flag && In Cohort && PP Eligible && NOT Subscribed
          */
 
         true
